@@ -64,6 +64,7 @@ export function Field({
   secureTextEntry,
   autoCapitalize,
   keyboardType,
+  maxLength,
 }: {
   label: string;
   value: string;
@@ -71,7 +72,8 @@ export function Field({
   placeholder?: string;
   secureTextEntry?: boolean;
   autoCapitalize?: 'none' | 'sentences' | 'words' | 'characters';
-  keyboardType?: 'default' | 'url';
+  keyboardType?: 'default' | 'url' | 'number-pad';
+  maxLength?: number;
 }) {
   return (
     <View style={styles.field}>
@@ -84,6 +86,7 @@ export function Field({
         secureTextEntry={secureTextEntry}
         autoCapitalize={autoCapitalize}
         keyboardType={keyboardType}
+        maxLength={maxLength}
         style={styles.input}
       />
     </View>
