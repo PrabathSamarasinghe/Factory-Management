@@ -7,18 +7,29 @@ theme, and reusable widgets live here.
 
 ## Install
 
-From the repository root:
+On each Windows PC, place the project folder there and double-click
+`tools\desktop\install.bat`. Choose the app needed on that PC. Setup installs
+the shared desktop package and only the selected app into a local, isolated
+Python environment, then creates that app's shortcut on the PC's Desktop. Each
+PC connects to the shared deployed gateway. After setup, double-click the
+shortcut; no terminal commands are required to launch the app.
+
+Python 3.11 or newer is required. To run setup from PowerShell instead:
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -e apps/desktop-core
+.\tools\desktop\setup.ps1
 ```
 
-Python 3.11 or newer is required. `uv` works too:
+To launch the selected app from PowerShell instead of its Desktop shortcut:
 
 ```powershell
-uv pip install -e apps/desktop-core
+.\tools\desktop\run.ps1 -App admin
+```
+
+Python 3.11 or newer is required. To use a local gateway, pass its URL:
+
+```powershell
+.\tools\desktop\run.ps1 -App admin -GatewayUrl http://localhost:3000
 ```
 
 ## Configuration
@@ -27,7 +38,7 @@ All settings come from environment variables:
 
 | Variable                    | Default                           | Purpose                                      |
 | --------------------------- | --------------------------------- | -------------------------------------------- |
-| `GALATURA_GATEWAY_URL`      | `http://localhost:3000`           | Gateway base URL                             |
+| `GALATURA_GATEWAY_URL`      | `https://galatura-dev-gateway.onrender.com` | Gateway base URL                   |
 | Fleet API base              | `<gateway>/api/v1/fleet`          | Derived from `GALATURA_GATEWAY_URL`          |
 | Accounts API base           | `<gateway>/api/v1/accounts`       | Derived from `GALATURA_GATEWAY_URL`          |
 | Inventory API base          | `<gateway>/api/v1/inventory`      | Derived from `GALATURA_GATEWAY_URL`          |

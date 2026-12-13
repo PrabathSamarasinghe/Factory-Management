@@ -7,8 +7,8 @@ reports, period close and bank reconciliation.
 ## Prerequisites
 
 - Python 3.11 or newer
-- The gateway, identity and accounts services running (default gateway
-  `http://localhost:3000`)
+- Access to the Render gateway (default
+  `https://galatura-dev-gateway.onrender.com`) and its identity/accounts services
 - A user with the permissions for the screens you plan to use: `coa:read`,
   `coa:create`, `coa:update`, `coa:deactivate`, `ledger:read`, `ledger:draft`,
   `ledger:post`, `ledger:reverse`, `ledger:opening`, `report:read`,
@@ -67,7 +67,7 @@ variables explicitly to override them.
 
 | Variable                    | Default                           | Purpose                                      |
 | --------------------------- | --------------------------------- | -------------------------------------------- |
-| `GALATURA_GATEWAY_URL`      | `http://localhost:3000`           | Gateway base URL                             |
+| `GALATURA_GATEWAY_URL`      | `https://galatura-dev-gateway.onrender.com` | Gateway base URL                   |
 | Accounts API base           | `<gateway>/api/v1/accounts`       | Derived from `GALATURA_GATEWAY_URL`          |
 | `GALATURA_CLIENT_APP`       | `C5`                              | Client app code sent as `x-client-app`       |
 | `GALATURA_REQUEST_TIMEOUT`  | `20`                              | HTTP timeout in seconds                      |

@@ -63,6 +63,14 @@ names.
 theme, and widgets. `apps/desktop-admin` is the C1 admin console. They are not
 part of the pnpm workspace.
 
+On each Windows PC, place the project folder there and double-click
+`tools\desktop\install.bat`. Choose the app for that PC; setup installs only
+that app and creates its shortcut on that PC's Desktop. The apps connect to the
+shared deployed gateway; after setup, launch the app by double-clicking its
+shortcut.
+
+For development, the admin app can also be installed and launched manually:
+
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1

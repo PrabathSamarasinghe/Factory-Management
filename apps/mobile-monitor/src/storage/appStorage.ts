@@ -1,15 +1,10 @@
 ﻿import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Platform } from 'react-native';
 
 const DEVICE_ID_KEY = 'galatura.monitor.deviceId';
 const API_BASE_URL_KEY = 'galatura.monitor.apiBaseUrl';
 
 export const DEFAULT_API_BASE_URL =
-  Platform.select({
-    android: 'http://localhost:3000/api/v1',
-    ios: 'http://localhost:3000/api/v1',
-    default: 'http://localhost:3000/api/v1',
-  }) ?? 'http://localhost:3000/api/v1';
+  'https://galatura-dev-gateway.onrender.com/api/v1';
 
 function uuidV4(): string {
   const hex = '0123456789abcdef';

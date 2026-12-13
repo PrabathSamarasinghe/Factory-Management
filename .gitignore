@@ -17,6 +17,7 @@ coverage/
 __pycache__/
 *.py[cod]
 .venv/
+.venv-desktop/
 venv/
 .pytest_cache/
 .mypy_cache/

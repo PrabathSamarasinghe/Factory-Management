@@ -7,8 +7,9 @@ totals, supplier statements and live supplier-SMS delivery status.
 ## Prerequisites
 
 - Python 3.11 or newer
-- The gateway, identity, people, fleet, collection and notification services
-  running (default gateway `http://localhost:3000`)
+- Access to the Render gateway (default
+  `https://galatura-dev-gateway.onrender.com`) and its identity, people, fleet,
+  collection and notification services
 - A user with the trip and collection permissions needed for the screens you
   plan to use: `trip:read`, `trip:create`, `trip:update`, `trip:end`,
   `trip:override-end`, `trip:cancel`, `collection:read`, `collection:weigh`, `collection:finalize`,
@@ -63,7 +64,7 @@ The app uses the shared desktop-core settings. It defaults `x-client-app` to
 
 | Variable                    | Default                           | Purpose                                      |
 | --------------------------- | --------------------------------- | -------------------------------------------- |
-| `GALATURA_GATEWAY_URL`      | `http://localhost:3000`           | Gateway base URL                             |
+| `GALATURA_GATEWAY_URL`      | `https://galatura-dev-gateway.onrender.com` | Gateway base URL                   |
 | Collection API base         | `<gateway>/api/v1/collection`     | Derived from `GALATURA_GATEWAY_URL`          |
 | Notification API base       | `<gateway>/api/v1/notification`   | Derived from `GALATURA_GATEWAY_URL`          |
 | `GALATURA_CLIENT_APP`       | `C4`                              | Client app code sent as `x-client-app`       |

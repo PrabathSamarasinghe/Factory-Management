@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -9,7 +9,7 @@ import {
 } from 'react-native';
 import { colors, radius, spacing } from '@galatura/mobile-core';
 import { AppButton, Field, Card, Hint } from '../components/uiForm';
-import { signIn } from '../api/client';
+import { signIn, verifyTwoFactor } from '../api/client';
 import {
   getApiBaseUrl,
   getDeviceId,
@@ -19,26 +19,43 @@ import {
 export function LoginScreen({ onSignedIn }: { onSignedIn: () => void }) {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [code, setCode] = useState('');
+  const [challengeToken, setChallengeToken] = useState<string | null>(null);
   const [server, setServer] = useState('');
   const [showServer, setShowServer] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  useState(() => {
+  useEffect(() => {
     void getApiBaseUrl().then(setServer);
-  });
+  }, []);
 
   async function submit() {
     setError(null);
-    if (!username.trim() || !password) {
+    if (!challengeToken && (!username.trim() || !password)) {
       setError('Enter your username and password.');
+      return;
+    }
+    if (challengeToken && !/^\d{6}$/.test(code.trim())) {
+      setError('Enter the 6-digit authenticator code.');
       return;
     }
     setBusy(true);
     try {
       await setApiBaseUrl(server);
       const deviceId = await getDeviceId();
-      await signIn(username.trim(), password, deviceId);
+      const result = challengeToken
+        ? await verifyTwoFactor(challengeToken, code.trim(), deviceId)
+        : await signIn(username.trim(), password, deviceId);
+      if (result.requires2fa && result.challengeToken) {
+        setChallengeToken(result.challengeToken);
+        setCode('');
+        return;
+      }
+      if (!result.tokens) {
+        setError('The server did not return an access token.');
+        return;
+      }
       onSignedIn();
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Sign-in failed.');
@@ -64,36 +81,67 @@ export function LoginScreen({ onSignedIn }: { onSignedIn: () => void }) {
           <Text style={styles.subtitle}>Read-only factory dashboard.</Text>
         </View>
         <Card>
-          <Text style={styles.cardTitle}>Sign in</Text>
-          <Field
-            label="Username"
-            value={username}
-            onChangeText={setUsername}
-            autoCapitalize="none"
-            placeholder="employee.code"
-          />
-          <Field
-            label="Password"
-            value={password}
-            onChangeText={setPassword}
-            secureTextEntry
-            autoCapitalize="none"
-            placeholder="Your password"
-          />
+          {challengeToken ? (
+            <>
+              <Text style={styles.cardTitle}>Two-factor verification</Text>
+              <Hint>
+                Open your authenticator app and enter the current 6-digit code.
+              </Hint>
+              <Field
+                label="Authenticator code"
+                value={code}
+                onChangeText={setCode}
+                keyboardType="number-pad"
+                maxLength={6}
+                placeholder="000000"
+              />
+            </>
+          ) : (
+            <>
+              <Text style={styles.cardTitle}>Sign in</Text>
+              <Field
+                label="Username"
+                value={username}
+                onChangeText={setUsername}
+                autoCapitalize="none"
+                placeholder="employee.code"
+              />
+              <Field
+                label="Password"
+                value={password}
+                onChangeText={setPassword}
+                secureTextEntry
+                autoCapitalize="none"
+                placeholder="Your password"
+              />
+            </>
+          )}
           {error ? <Text style={styles.error}>{error}</Text> : null}
           <AppButton
-            title="Sign in"
+            title={challengeToken ? 'Verify and continue' : 'Sign in'}
             onPress={() => {
               void submit();
             }}
             loading={busy}
           />
-          <AppButton
-            title={showServer ? 'Hide server settings' : 'Server settings'}
-            variant="ghost"
-            onPress={() => setShowServer(c => !c)}
-          />
-          {showServer ? (
+          {challengeToken ? (
+            <AppButton
+              title="Use a different account"
+              variant="ghost"
+              onPress={() => {
+                setChallengeToken(null);
+                setCode('');
+                setError(null);
+              }}
+            />
+          ) : (
+            <AppButton
+              title={showServer ? 'Hide server settings' : 'Server settings'}
+              variant="ghost"
+              onPress={() => setShowServer(c => !c)}
+            />
+          )}
+          {showServer && !challengeToken ? (
             <Field
               label="API base URL"
               value={server}
