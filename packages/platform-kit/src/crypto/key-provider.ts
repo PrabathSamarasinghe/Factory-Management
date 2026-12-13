@@ -86,6 +86,10 @@ function parseKey(value: Buffer | string, label: string): Buffer {
   return key;
 }
 
+export function parseMasterKey(value: Buffer | string): Buffer {
+  return parseKey(value, 'masterKey');
+}
+
 function isHex(value: string): boolean {
   return value.length === KEY_BYTES * 2 && /^[0-9a-f]+$/i.test(value);
 }

@@ -1,4 +1,5 @@
 import { createCipheriv, createDecipheriv, createHmac, randomBytes } from 'node:crypto';
+import { parseMasterKey } from '@galatura/platform-kit';
 
 const BASE32_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 
@@ -57,8 +58,8 @@ export function verifyTotpCode(secret: string, code: string, window = 1): boolea
   return false;
 }
 
-export function encryptTotpSecret(secret: string, keyHex: string): Buffer {
-  const key = Buffer.from(keyHex.padEnd(64, '0').slice(0, 64), 'hex');
+export function encryptTotpSecret(secret: string, masterKey: string): Buffer {
+  const key = parseMasterKey(masterKey);
   const iv = randomBytes(12);
   const cipher = createCipheriv('aes-256-gcm', key, iv);
   const encrypted = Buffer.concat([cipher.update(secret, 'utf8'), cipher.final()]);
@@ -67,12 +68,12 @@ export function encryptTotpSecret(secret: string, keyHex: string): Buffer {
   return Buffer.concat([iv, tag, encrypted]);
 }
 
-export function decryptTotpSecret(input: Buffer | Uint8Array, keyHex: string): string {
+export function decryptTotpSecret(input: Buffer | Uint8Array, masterKey: string): string {
   const buffer = Buffer.isBuffer(input) ? input : Buffer.from(input);
   if (buffer.length < 28) {
     throw new Error('Invalid encrypted TOTP secret buffer.');
   }
-  const key = Buffer.from(keyHex.padEnd(64, '0').slice(0, 64), 'hex');
+  const key = parseMasterKey(masterKey);
   const iv = buffer.subarray(0, 12);
   const tag = buffer.subarray(12, 28);
   const ciphertext = buffer.subarray(28);

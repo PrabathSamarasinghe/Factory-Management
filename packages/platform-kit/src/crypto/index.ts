@@ -12,9 +12,14 @@ import {
   verify as argonVerify,
   type Options as Argon2Options,
 } from '@node-rs/argon2';
-import { EnvKeyProvider, generateMasterKey, type KeyProvider } from './key-provider';
+import {
+  EnvKeyProvider,
+  generateMasterKey,
+  parseMasterKey,
+  type KeyProvider,
+} from './key-provider';
 
-export { EnvKeyProvider, generateMasterKey } from './key-provider';
+export { EnvKeyProvider, generateMasterKey, parseMasterKey } from './key-provider';
 export type { EnvKeyProviderOptions, KeyMaterial, KeyProvider } from './key-provider';
 
 const VERSION = 'v1';
