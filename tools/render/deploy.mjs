@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
+import { renderApiResourcePath } from './render-api-path.mjs';
 
 const API_BASE = 'https://api.render.com/v1';
 const BUILD_COMMAND = 'pnpm install --frozen-lockfile && pnpm run build';
@@ -317,12 +318,10 @@ function unwrap(item) {
 }
 
 async function listPaged(resourcePath) {
-  const url = new URL(`${API_BASE}${resourcePath}`);
   const items = [];
   let cursor;
   do {
-    if (cursor) url.searchParams.set('cursor', cursor);
-    const page = await apiRequest('GET', url.pathname + url.search);
+    const page = await apiRequest('GET', renderApiResourcePath(resourcePath, cursor));
     if (!Array.isArray(page) || page.length === 0) break;
     items.push(...page);
     cursor = page.at(-1)?.cursor;
