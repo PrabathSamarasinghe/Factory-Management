@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
 import { renderApiResourcePath } from './render-api-path.mjs';
+import { renderServiceUrl } from './render-service-url.mjs';
 
 const API_BASE = 'https://api.render.com/v1';
 const BUILD_COMMAND = 'pnpm install --frozen-lockfile && pnpm run build';
@@ -340,11 +341,7 @@ async function resolveOwnerId() {
 }
 
 function serviceUrl(service) {
-  const details = service?.serviceDetails || {};
-  if (details.url) return String(details.url).replace(/\/$/, '');
-  if (service?.type === 'private_service') return `http://${service.name}:10000`;
-  const host = service?.slug || service?.name;
-  return `https://${host}.onrender.com`;
+  return renderServiceUrl(service);
 }
 
 async function readService(serviceId) {
