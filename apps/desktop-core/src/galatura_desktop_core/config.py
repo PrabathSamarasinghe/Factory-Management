@@ -5,6 +5,8 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass
 
+DEFAULT_GATEWAY_URL = "https://galatura-dev-gateway.onrender.com"
+
 
 def _as_bool(value: str | None, default: bool = False) -> bool:
     if value is None:
@@ -20,7 +22,7 @@ class AppConfig:
     JWT and injects the verified principal headers for downstream services.
     """
 
-    gateway_url: str = "http://localhost:3000"
+    gateway_url: str = DEFAULT_GATEWAY_URL
     client_app: str = "C1"
     request_timeout: float = 20.0
     verify_tls: bool = True
@@ -63,7 +65,7 @@ class AppConfig:
 
 def load_config() -> AppConfig:
     return AppConfig(
-        gateway_url=os.environ.get("GALATURA_GATEWAY_URL", "http://localhost:3000"),
+        gateway_url=os.environ.get("GALATURA_GATEWAY_URL", DEFAULT_GATEWAY_URL),
         client_app=os.environ.get("GALATURA_CLIENT_APP", "C1"),
         request_timeout=float(os.environ.get("GALATURA_REQUEST_TIMEOUT", "20")),
         verify_tls=_as_bool(os.environ.get("GALATURA_VERIFY_TLS"), True),

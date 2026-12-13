@@ -24,5 +24,20 @@ pnpm --filter @galatura/mobile-monitor start
 
 ## API
 
-Uses gateway base URL (default emulator `http://10.0.2.2:3000/api/v1`) and endpoints under `/api/v1/monitor/*`.
-All requests include `x-client-app: C7`.
+Uses `https://galatura-dev-gateway.onrender.com/api/v1` by default and
+endpoints under `/api/v1/monitor/*`. All requests include `x-client-app: C7`.
+For local development, use `http://10.0.2.2:3000/api/v1` on an Android
+emulator, `http://localhost:3000/api/v1` on the iOS simulator, or your
+computer's LAN address on a physical device.
+
+Build standalone Android APKs (with the JavaScript bundle included) from the
+repository root:
+
+```powershell
+.\tools\mobile\build-android.ps1
+```
+
+The monitor APK is written to
+`apps/mobile-monitor/android/app/build/outputs/apk/release/app-release.apk`.
+These test builds use the development signing key and are not suitable for
+Play Store release.

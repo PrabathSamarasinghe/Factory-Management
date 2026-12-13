@@ -1,5 +1,4 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Platform } from 'react-native';
 import { uuidV4 } from '../utils/uuid';
 
 const PERSON_ID_KEY = 'galatura.attendance.personId';
@@ -7,11 +6,7 @@ const DEVICE_ID_KEY = 'galatura.attendance.deviceId';
 const API_BASE_URL_KEY = 'galatura.attendance.apiBaseUrl';
 
 export const DEFAULT_API_BASE_URL =
-  Platform.select({
-    android: 'http://localhost:3000/api/v1',
-    ios: 'http://localhost:3000/api/v1',
-    default: 'http://localhost:3000/api/v1',
-  }) ?? 'http://localhost:3000/api/v1';
+  'https://galatura-dev-gateway.onrender.com/api/v1';
 
 export async function getPersonId(): Promise<string | null> {
   return AsyncStorage.getItem(PERSON_ID_KEY);

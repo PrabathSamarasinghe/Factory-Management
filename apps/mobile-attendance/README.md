@@ -41,14 +41,23 @@ pnpm --filter @galatura/mobile-attendance ios
 
 ## API configuration
 
-Default API base URL:
+The default API base URL on Android and iOS is
+`https://galatura-dev-gateway.onrender.com/api/v1`. Change it under Settings or
+at the login screen via **Server settings**. For local development, use
+`http://10.0.2.2:3000/api/v1` on an Android emulator, `http://localhost:3000/api/v1`
+on the iOS simulator, or your computer's LAN address on a physical device.
 
-- Android emulator: `http://10.0.2.2:3000/api/v1`
-- iOS simulator: `http://localhost:3000/api/v1`
+Build standalone Android APKs (with the JavaScript bundle included) from the
+repository root:
 
-Change it in the app under Settings, or at the login screen via Server settings. For a physical device use the computer's LAN address, for example `http://192.168.1.20:3000/api/v1`.
+```powershell
+.\tools\mobile\build-android.ps1
+```
 
-Debug Android builds enable cleartext HTTP through the React Native template. Production must use HTTPS.
+The attendance APK is written to
+`apps/mobile-attendance/android/app/build/outputs/apk/release/app-release.apk`.
+These test builds use the development signing key and are not suitable for
+Play Store release.
 
 ## Endpoints used
 

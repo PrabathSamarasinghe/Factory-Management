@@ -7,8 +7,8 @@ balances, movements, low-stock alerts and valuation.
 ## Prerequisites
 
 - Python 3.11 or newer
-- The gateway, identity and inventory services running (default gateway
-  `http://localhost:3000`)
+- Access to the Render gateway (default
+  `https://galatura-dev-gateway.onrender.com`) and its identity/inventory services
 - A user with inventory permissions such as `item:read`, `item:create`,
   `receipt:read`, `receipt:create`, `receipt:approve`, `issue:read`,
   `issue:create`, `issue:approve`, `transfer:read`, `transfer:create`,
@@ -65,7 +65,7 @@ explicitly to override them.
 
 | Variable                    | Default                           | Purpose                                      |
 | --------------------------- | --------------------------------- | -------------------------------------------- |
-| `GALATURA_GATEWAY_URL`      | `http://localhost:3000`           | Gateway base URL                             |
+| `GALATURA_GATEWAY_URL`      | `https://galatura-dev-gateway.onrender.com` | Gateway base URL                   |
 | Inventory API base          | `<gateway>/api/v1/inventory`      | Derived from `GALATURA_GATEWAY_URL`          |
 | `GALATURA_CLIENT_APP`       | `C6`                              | Client app code sent as `x-client-app`       |
 | `GALATURA_REQUEST_TIMEOUT`  | `20`                              | HTTP timeout in seconds                      |

@@ -10,6 +10,7 @@ import {
 import { signIn, verifyTwoFactor } from '../api/client';
 import { AppButton, Card, Field, Hint } from '../components/ui';
 import {
+  DEFAULT_API_BASE_URL,
   getApiBaseUrl,
   getDeviceId,
   setApiBaseUrl,
@@ -155,7 +156,7 @@ export function AuthScreen({ onSignedIn }: { onSignedIn: () => void }) {
               autoCapitalize="none"
               autoCorrect={false}
               keyboardType="url"
-              placeholder="http://10.0.2.2:3000/api/v1"
+              placeholder={DEFAULT_API_BASE_URL}
             />
           ) : null}
         </Card>

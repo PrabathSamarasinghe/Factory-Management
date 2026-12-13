@@ -117,8 +117,8 @@ export function SettingsScreen({
           placeholder={DEFAULT_API_BASE_URL}
         />
         <Hint>
-          Android emulator default: {DEFAULT_API_BASE_URL}. Use your computer's LAN
-          address when testing on a physical device.
+          Default server: {DEFAULT_API_BASE_URL}. You can enter a local gateway
+          URL here when testing locally.
         </Hint>
         {error ? <Text style={styles.error}>{error}</Text> : null}
         <AppButton title="Save settings" onPress={() => save()} loading={saving} />

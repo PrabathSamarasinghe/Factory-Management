@@ -7,8 +7,8 @@ bank accounts, consent records, document metadata, and the audit-log viewer.
 ## Prerequisites
 
 - Python 3.11 or newer
-- The gateway and backing services running (default gateway
-  `http://localhost:3000`)
+- Access to the Render gateway (default
+  `https://galatura-dev-gateway.onrender.com`) and its backing services
 - An identity-service user whose roles include the permissions you want to
   exercise (for example `USER_READ`, `USER_MANAGE`, `ROLE_MANAGE`,
    `PERSON_READ`, `PERSON_MANAGE`, `AUDIT_READ`, `monitor:read` and optionally
@@ -58,7 +58,7 @@ The admin console uses the shared desktop-core settings:
 
 | Variable                    | Default                           | Purpose                                      |
 | --------------------------- | --------------------------------- | -------------------------------------------- |
-| `GALATURA_GATEWAY_URL`      | `http://localhost:3000`           | Gateway base URL                             |
+| `GALATURA_GATEWAY_URL`      | `https://galatura-dev-gateway.onrender.com` | Gateway base URL                   |
 | Fleet API base              | `<gateway>/api/v1/fleet`          | Derived from `GALATURA_GATEWAY_URL`          |
 | Monitor API base            | `<gateway>/api/v1/monitor`        | Derived from `GALATURA_GATEWAY_URL`          |
 | `GALATURA_CLIENT_APP`       | `C1`                              | Client app code sent as `x-client-app`       |
