@@ -70,7 +70,11 @@ describe('accounts-service', () => {
     expect(posted.debitTotal).toBe('100.00');
     expect(posted.creditTotal).toBe('100.00');
 
-    const reversed = await journal.reverse(posted.id, { reason: 'Test reversal' }, context);
+    const reversed = await journal.reverse(
+      posted.id,
+      { reason: 'Test reversal', reversalDate: '2026-11-20' },
+      context,
+    );
     expect(reversed.status).toBe('POSTED');
     expect((await journal.getEntry(posted.id)).status).toBe('REVERSED');
 
