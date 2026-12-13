@@ -18,7 +18,7 @@
     "prisma:check": "node tools/prisma/check-migrations.mjs",
     "prisma:check:static": "node tools/prisma/check-migrations.mjs --static",
     "prisma:generate": "turbo run prisma:generate",
-    "test:tools": "node --test tools/benchmark/lib.test.mjs tools/clientgen/lib.test.mjs tools/data-migration/lib.test.mjs tools/load/lib.test.mjs tools/openapi/lib.test.mjs tools/recovery/verify-backup-manifest.test.mjs tools/render/render-api-path.test.mjs tools/security/check-security.test.mjs",
+    "test:tools": "node --test tools/benchmark/lib.test.mjs tools/clientgen/lib.test.mjs tools/data-migration/lib.test.mjs tools/load/lib.test.mjs tools/openapi/lib.test.mjs tools/recovery/verify-backup-manifest.test.mjs tools/render/render-api-path.test.mjs tools/render/render-service-url.test.mjs tools/security/check-security.test.mjs",
     "openapi:generate": "node tools/openapi/generate.mjs --root .",
     "openapi:check": "node tools/openapi/generate.mjs --root . --check && node tools/openapi/validate-specs.mjs --root .",
     "client:generate": "node tools/clientgen/generate.mjs --root .",
