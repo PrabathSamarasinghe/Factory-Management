@@ -51,4 +51,16 @@ describe('TOTP (RFC 6238) & Secret Encryption', () => {
     const decrypted = decryptTotpSecret(encrypted, masterKey);
     expect(decrypted).toBe(secret);
   });
+
+  it('encrypts and decrypts secrets with a base64-encoded master key', () => {
+    const secret = generateTotpSecret(20);
+    const base64MasterKey = Buffer.from(masterKey, 'hex').toString('base64');
+    const encrypted = encryptTotpSecret(secret, base64MasterKey);
+
+    expect(decryptTotpSecret(encrypted, base64MasterKey)).toBe(secret);
+  });
+
+  it('rejects a master key that does not decode to 32 bytes', () => {
+    expect(() => encryptTotpSecret('secret', 'not-a-key')).toThrow(/32 bytes/);
+  });
 });
