@@ -47,6 +47,39 @@ instance plan.
 All database and Redis names are prefixed with the environment because Render
 resource names are unique across the whole workspace.
 
+## GitHub Actions deployment
+
+The `Deploy Render` workflow validates the monorepo, then provisions or updates
+the 11 backend services and Redis on Render. Pushes to `main` trigger it when
+backend, package, Render configuration, or workflow files change. A manual run
+is also available in GitHub Actions; use its `dry_run` option to inspect the
+planned changes without modifying Render.
+
+Configure these GitHub Actions secrets before running a live deploy:
+
+- `RENDER_API_KEY`: a Render API key with access to the target workspace.
+- `ROOT_ENV`: dotenv-formatted values for `DATABASE_URL`, `DIRECT_URL`,
+  `PLATFORM_MASTER_KEY`, `PLATFORM_MASTER_KEY_ID`,
+  `PLATFORM_BLIND_INDEX_KEY`, `JWT_PRIVATE_KEY`, `JWT_PUBLIC_KEY`, and
+  `JWT_KEY_ID`.
+
+`RENDER_WORKSPACE_ID` and `RENDER_ENVIRONMENT_ID` can also be configured as
+secrets to select the target workspace and environment. The default service
+prefix is `galatura-dev`; configure `RENDER_SERVICE_PREFIX` when targeting a
+different environment. Never commit or print secret values.
+
+### Troubleshooting a failed deploy
+
+The failed Render deploy logged `GET /v1/key-value` with a 404, after the
+validation job had passed. The pagination helper included `/v1` in the resource
+path, then the API client added `/v1` again, making the actual request path
+`/v1/v1/key-value`. It now sends the unversioned path to the common API client,
+and a regression test checks that the version prefix appears only once and that
+pagination retains its filters.
+
+The workflow runs `pnpm test:tools` so this Render API-path regression is checked
+alongside the regular typecheck, tests, lint, and build.
+
 ## Core database and roles
 
 Render creates **one** database and **one** login role per Postgres instance. The
