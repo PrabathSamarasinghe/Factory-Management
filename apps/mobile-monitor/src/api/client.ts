@@ -21,6 +21,12 @@ export const apiClient = new ApiClient({
   onSessionExpired: () => onSessionExpired?.(),
 });
 
+export interface LoginResult {
+  requires2fa: boolean;
+  challengeToken?: string;
+  tokens?: AuthTokens;
+}
+
 export function configureSessionExpiry(handler: (() => void) | null): void {
   onSessionExpired = handler;
 }
@@ -39,7 +45,7 @@ export async function signIn(
   username: string,
   password: string,
   deviceId: string,
-): Promise<AuthTokens> {
+): Promise<LoginResult> {
   const baseUrl = (await getApiBaseUrl()).replace(/\/+$/, '');
   const response = await fetch(`${baseUrl}/identity/auth/login`, {
     method: 'POST',
@@ -55,7 +61,10 @@ export async function signIn(
     throw new Error(body?.error?.message || body?.message || 'Sign-in failed.');
   }
   if (body?.requires2fa) {
-    throw new Error('Two-factor sign-in is not supported in C7 monitor.');
+    if (!body.challengeToken) {
+      throw new Error('The server did not return a two-factor challenge.');
+    }
+    return { requires2fa: true, challengeToken: body.challengeToken };
   }
   const tokens = body?.tokens as AuthTokens | undefined;
   if (!tokens?.accessToken || !tokens?.refreshToken) {
@@ -63,7 +72,35 @@ export async function signIn(
   }
   apiClient.setSessionTokens(tokens);
   await tokenStorage.saveTokens(tokens);
-  return tokens;
+  return { requires2fa: false, tokens };
+}
+
+export async function verifyTwoFactor(
+  challengeToken: string,
+  code: string,
+  deviceId: string,
+): Promise<LoginResult> {
+  const baseUrl = (await getApiBaseUrl()).replace(/\/+$/, '');
+  const response = await fetch(`${baseUrl}/identity/auth/2fa/verify`, {
+    method: 'POST',
+    headers: {
+      accept: 'application/json',
+      'content-type': 'application/json',
+      'x-client-app': 'C7',
+    },
+    body: JSON.stringify({ challengeToken, code, deviceId }),
+  });
+  const body = await response.json().catch(() => null);
+  if (!response.ok) {
+    throw new Error(body?.error?.message || body?.message || 'Two-factor verification failed.');
+  }
+  const tokens = body as AuthTokens | null;
+  if (!tokens?.accessToken || !tokens.refreshToken) {
+    throw new Error('The server did not return an access token.');
+  }
+  apiClient.setSessionTokens(tokens);
+  await tokenStorage.saveTokens(tokens);
+  return { requires2fa: false, tokens };
 }
 
 export async function signOut(): Promise<void> {
