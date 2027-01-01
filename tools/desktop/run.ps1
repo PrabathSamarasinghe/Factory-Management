@@ -17,9 +17,13 @@ if ($gatewayUri.Scheme -notin @('http', 'https')) {
 }
 
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
-$appPath = Join-Path $repoRoot ('.venv-desktop\Scripts\galatura-{0}.exe' -f $App)
-if (-not (Test-Path $appPath)) {
-  throw 'Desktop apps are not installed. Run .\tools\desktop\setup.ps1 first.'
+$candidates = @(
+  (Join-Path $repoRoot ('.venv-desktop\Scripts\galatura-{0}.exe' -f $App)),
+  (Join-Path $repoRoot ('.venv\Scripts\galatura-{0}.exe' -f $App))
+)
+$appPath = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+if (-not $appPath) {
+  throw 'Desktop apps are not installed. Double-click tools\desktop\install.bat or run .\tools\desktop\setup.ps1 first.'
 }
 
 $env:GALATURA_GATEWAY_URL = $GatewayUrl.TrimEnd('/')

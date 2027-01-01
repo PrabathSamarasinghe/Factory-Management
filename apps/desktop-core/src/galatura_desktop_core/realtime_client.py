@@ -31,7 +31,7 @@ from .i18n import Translator
 logger = logging.getLogger(__name__)
 
 DEFAULT_REST_PATH = "/api/v1/realtime"
-DEFAULT_CONNECT_PATH = "/realtime/connect"
+DEFAULT_CONNECT_PATH = "/ws/connect"
 CHANNEL_PERMISSIONS: dict[str, tuple[str, ...]] = {
     "admin.audit": ("audit:read",),
     "trips.live": ("trip:read", "monitor:read"),
@@ -70,7 +70,10 @@ def _request_ticket(client: ApiClient, base: str, path: str, channels: Sequence[
         path,
         json_body={"channels": list(channels), "clientApp": client.config.client_app},
     )
-    data = payload.get("data") if isinstance(payload, dict) else None
+    if isinstance(payload, dict) and isinstance(payload.get("data"), dict):
+        data = payload["data"]
+    else:
+        data = payload
     ticket = data.get("ticket") if isinstance(data, dict) else None
     if not ticket:
         raise RuntimeError("The realtime service did not return a connection ticket.")

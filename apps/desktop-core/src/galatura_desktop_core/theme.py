@@ -23,10 +23,13 @@ STYLESHEET = f"""
     color: {TEXT};
 }}
 QWidget {{
+    background-color: transparent;
+}}
+QMainWindow, QDialog, QWidget#LoginWindow {{
     background-color: {BACKGROUND};
 }}
-QMainWindow, QDialog {{
-    background-color: {BACKGROUND};
+QLabel, QCheckBox, QRadioButton {{
+    background-color: transparent;
 }}
 QFrame#Card, QFrame#Panel {{
     background-color: {SURFACE};
@@ -218,19 +221,33 @@ QToolTip {{
 }}
 QFrame#Banner {{
     border-radius: 6px;
-    padding: 8px;
 }}
 QFrame#BannerError {{
-    background-color: rgba(217, 83, 79, 0.16);
+    background-color: rgba(217, 83, 79, 0.18);
     border: 1px solid {DANGER};
+    border-radius: 6px;
+}}
+QFrame#BannerError QLabel {{
+    color: #ffb3b0;
+    background-color: transparent;
 }}
 QFrame#BannerSuccess {{
-    background-color: rgba(47, 158, 110, 0.16);
+    background-color: rgba(47, 158, 110, 0.18);
     border: 1px solid {ACCENT};
+    border-radius: 6px;
+}}
+QFrame#BannerSuccess QLabel {{
+    color: #9be8c2;
+    background-color: transparent;
 }}
 QFrame#BannerInfo {{
-    background-color: rgba(217, 164, 65, 0.14);
+    background-color: rgba(217, 164, 65, 0.16);
     border: 1px solid {WARNING};
+    border-radius: 6px;
+}}
+QFrame#BannerInfo QLabel {{
+    color: #f3d28e;
+    background-color: transparent;
 }}
 QSplitter::handle {{
     background-color: {BORDER};

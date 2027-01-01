@@ -46,7 +46,7 @@ def decode_jwt_payload(token: str) -> dict[str, Any]:
         part = token.split(".")[1]
         part += "=" * (-len(part) % 4)
         return json.loads(base64.urlsafe_b64decode(part.encode("ascii")))
-    except ValueError:
+    except (ValueError, IndexError):
         return {}
 
 
@@ -172,7 +172,8 @@ class ApiClient:
             self.clear_tokens()
             raise AuthenticationError("Your session has expired. Please sign in again.")
         if not response.ok:
-            self.clear_tokens()
+            if response.status_code in {400, 403}:
+                self.clear_tokens()
             raise self._error_from_response(response)
 
         data = self._json(response)
@@ -258,7 +259,11 @@ class ApiClient:
         if isinstance(payload, dict):
             envelope = payload.get("error") if isinstance(payload.get("error"), dict) else payload
             if isinstance(envelope, dict):
-                message = envelope.get("message") or payload.get("message") or message
+                raw_message = envelope.get("message") or payload.get("message")
+                if isinstance(raw_message, list):
+                    message = "; ".join(str(item) for item in raw_message) or message
+                elif raw_message:
+                    message = str(raw_message)
                 code = envelope.get("code") or payload.get("code")
                 request_id = envelope.get("requestId") or payload.get("requestId")
                 details = envelope.get("details") or payload.get("details")

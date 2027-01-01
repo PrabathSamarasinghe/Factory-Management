@@ -20,6 +20,7 @@ from PySide6.QtWidgets import (
     QLabel,
     QMessageBox,
     QPushButton,
+    QSizePolicy,
     QTableWidget,
     QTableWidgetItem,
     QVBoxLayout,
@@ -211,19 +212,32 @@ class StatusBanner(QFrame):
     def __init__(self, parent: QWidget | None = None):
         super().__init__(parent)
         self.setObjectName("Banner")
+        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
         layout = QHBoxLayout(self)
-        layout.setContentsMargins(10, 8, 10, 8)
+        layout.setContentsMargins(12, 10, 12, 10)
         self.label = QLabel("")
         self.label.setWordWrap(True)
+        self.label.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        self.label.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
         layout.addWidget(self.label, 1)
         self.setVisible(False)
 
     def _show(self, message: str, kind: str) -> None:
-        self.label.setText(message)
+        self.label.setText(str(message))
         self.setObjectName(f"Banner{kind}")
         self.style().unpolish(self)
         self.style().polish(self)
+        self.label.style().unpolish(self.label)
+        self.label.style().polish(self.label)
+        # Ensure word-wrapped text is never squished inside tight dialogs/cards.
+        avail_w = max(self.width() - 24, 240)
+        text_h = self.label.heightForWidth(avail_w)
+        if text_h > 0:
+            self.label.setMinimumHeight(text_h)
+            self.setMinimumHeight(text_h + 22)
         self.setVisible(True)
+        self.label.updateGeometry()
+        self.updateGeometry()
 
     def show_error(self, message: str) -> None:
         self._show(message, "Error")
@@ -236,6 +250,8 @@ class StatusBanner(QFrame):
 
     def clear(self) -> None:
         self.label.clear()
+        self.label.setMinimumHeight(0)
+        self.setMinimumHeight(0)
         self.setVisible(False)
 
 

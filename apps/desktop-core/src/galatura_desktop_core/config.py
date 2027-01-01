@@ -24,7 +24,7 @@ class AppConfig:
 
     gateway_url: str = DEFAULT_GATEWAY_URL
     client_app: str = "C1"
-    request_timeout: float = 20.0
+    request_timeout: float = 35.0
     verify_tls: bool = True
     keyring_service: str = "galatura-factory-management"
     keyring_account: str = "admin-console"
@@ -67,7 +67,7 @@ def load_config() -> AppConfig:
     return AppConfig(
         gateway_url=os.environ.get("GALATURA_GATEWAY_URL", DEFAULT_GATEWAY_URL),
         client_app=os.environ.get("GALATURA_CLIENT_APP", "C1"),
-        request_timeout=float(os.environ.get("GALATURA_REQUEST_TIMEOUT", "20")),
+        request_timeout=float(os.environ.get("GALATURA_REQUEST_TIMEOUT", "35")),
         verify_tls=_as_bool(os.environ.get("GALATURA_VERIFY_TLS"), True),
         keyring_service=os.environ.get("GALATURA_KEYRING_SERVICE", "galatura-factory-management"),
         keyring_account=os.environ.get("GALATURA_KEYRING_ACCOUNT", "admin-console"),

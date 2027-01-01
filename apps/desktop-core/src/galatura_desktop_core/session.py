@@ -102,7 +102,6 @@ class SessionManager(QObject):
             return False
         except ApiError as exc:
             logger.warning("Could not restore session: %s", exc)
-            self.client.clear_tokens()
             return False
         self.logged_in.emit(self.profile)
         return True

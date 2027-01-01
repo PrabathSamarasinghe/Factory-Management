@@ -162,7 +162,7 @@ class InventoryApi:
         )
 
     def list_goods_receipts(self) -> list[dict[str, Any]]:
-        return self.client.get(self.base, "/goods-receipts")
+        return self.client.get(self.base, "/receipts")
 
     def create_goods_receipt(
         self,
@@ -171,7 +171,7 @@ class InventoryApi:
     ) -> dict[str, Any]:
         return self.client.post(
             self.base,
-            "/goods-receipts",
+            "/receipts",
             json_body=self._payload(payload, idempotency_key, inject_key=True),
             headers=self._headers(idempotency_key),
         )
@@ -183,13 +183,13 @@ class InventoryApi:
     ) -> dict[str, Any]:
         return self.client.post(
             self.base,
-            f"/goods-receipts/{receipt_id}/approve",
+            f"/receipts/{receipt_id}/approve",
             json_body=self._payload({}, idempotency_key, inject_key=True),
             headers=self._headers(idempotency_key),
         )
 
     def list_goods_issues(self) -> list[dict[str, Any]]:
-        return self.client.get(self.base, "/goods-issues")
+        return self.client.get(self.base, "/issues")
 
     def create_goods_issue(
         self,
@@ -198,7 +198,7 @@ class InventoryApi:
     ) -> dict[str, Any]:
         return self.client.post(
             self.base,
-            "/goods-issues",
+            "/issues",
             json_body=self._payload(payload, idempotency_key, inject_key=True),
             headers=self._headers(idempotency_key),
         )
@@ -210,7 +210,7 @@ class InventoryApi:
     ) -> dict[str, Any]:
         return self.client.post(
             self.base,
-            f"/goods-issues/{issue_id}/approve",
+            f"/issues/{issue_id}/approve",
             json_body=self._payload({}, idempotency_key, inject_key=True),
             headers=self._headers(idempotency_key),
         )

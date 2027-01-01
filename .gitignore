@@ -25,6 +25,7 @@ venv/
 *.egg-info/
 
 LOCAL_STARTUP.md
+QRs/
 
 
 # Android generated build files

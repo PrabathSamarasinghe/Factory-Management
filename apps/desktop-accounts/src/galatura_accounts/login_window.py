@@ -114,8 +114,10 @@ class LoginWindow(QWidget):
         super().__init__()
         self.session = session
         self.setWindowTitle("Galatura Accounts - Sign in")
-        self.resize(460, 560)
-        self.setMinimumSize(420, 520)
+        self.setObjectName("LoginWindow")
+        self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
+        self.resize(500, 680)
+        self.setMinimumSize(460, 640)
 
         outer = QVBoxLayout(self)
         outer.setContentsMargins(40, 40, 40, 40)

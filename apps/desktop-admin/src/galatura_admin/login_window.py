@@ -118,8 +118,10 @@ class LoginWindow(QWidget):
         title = self.translator.tr("app.admin")
         action = self.translator.tr("signin.title")
         self.setWindowTitle(f"{title} - {action}")
-        self.resize(460, 560)
-        self.setMinimumSize(420, 520)
+        self.setObjectName("LoginWindow")
+        self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
+        self.resize(500, 680)
+        self.setMinimumSize(460, 640)
 
         outer = QVBoxLayout(self)
         outer.setContentsMargins(40, 40, 40, 40)
